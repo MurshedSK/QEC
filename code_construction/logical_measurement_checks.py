@@ -1,5 +1,4 @@
-import matrix_checks
-
+from . import matrix_checks
 #f me sort of construction
 
 base = matrix_checks.n*3 #this is the starting point if you add bell
@@ -32,11 +31,17 @@ edges_2 = [(0,1),(0,4),(0,8),(1,11),(2,6),(3,11),(5,9),(7,10)]
 
 edges = sorted(edges_1+edges_2)
 
-column_1 = [(0,1),(1,2),(2,3),(3,4),(4,5),(2,6),(6,7),(0,8),(5,9),(7,10),(1,11)]
+column_1 = [(0,1),(1,2),(2,3),(3,4),(0,4),(4,5),(2,6),(6,7),(0,8),(5,9),(7,10),(1,11)]
 
 column_2 = [(0,4),(0,1),(1,2),(2,3),(3,4),(5,6),(6,7),(7,8),(8,9),(9,10),(10,11),(3,11)]
 
 column_3 = [(0,8),(1,11),(2,6),(3,11),(4,5),(5,9),(5,6),(7,10),(7,8),(8,9),(9,10),(10,11)]
+
+cycle_column_1 = [(8,9),(3,11),(0,4),(5,9),(9,10)]
+cycle_column_2 = [(9,10),(1,11),(3,11),(8,9),(7,10)]
+cycle_column_3 = [(7,10),(1,2),(1,11),(4,5),(5,9)]
+cycle_column_4 = [(7,8),(2,3),(0,1),(0,4),(5,6)]
+cycle_column_5 = [None,None,(3,4),(0,8),(6,7)]
 
 reverse_dictionary = {} #edge to what qubit
 edge_adjacency_matrix =  [[] for _ in range(d)] #index i with qubit data_qubits[i] has what edges
